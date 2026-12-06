@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://jasonkomari.github.io',
-  base: '/Portfolio.github.io',
+  base: '/Portfolio',
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
