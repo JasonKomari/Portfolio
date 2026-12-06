@@ -4,23 +4,22 @@ import { profile } from '../../data/profile';
 
 <section
   id="contact"
-  class="relative z-10 border-t border-zinc-200/70 dark:border-zinc-800/80"
+  class="relative z-10 border-t border-zinc-200/80"
 >
   <div class="mx-auto max-w-5xl px-6 py-16">
     <div
       data-reveal="scale"
       class="
-        cta-gradient flex flex-col items-start justify-between gap-6
-        rounded-2xl p-8 text-white shadow-lg shadow-violet-600/15
-        sm:flex-row sm:items-center sm:p-10 dark:border
-        dark:border-violet-500/30 dark:shadow-none
+        cta-dark-surface flex flex-col items-start justify-between gap-6
+        rounded-2xl border border-zinc-900 p-8 text-white shadow-xl
+        shadow-black/15 sm:flex-row sm:items-center sm:p-10
       "
     >
       <div>
-        <h2 class="font-display text-2xl font-bold tracking-tight">
+        <h2 class="font-display text-2xl font-bold tracking-tight text-white">
           Let's work together.
         </h2>
-        <p class="mt-1.5 text-sm text-violet-100 dark:text-violet-200/80">
+        <p class="mt-1.5 text-sm text-zinc-400">
           {profile.email} &middot; {profile.location}
         </p>
       </div>
@@ -31,9 +30,8 @@ import { profile } from '../../data/profile';
           target="_blank"
           rel="noopener noreferrer"
           class="
-            rounded-full bg-white px-5 py-2.5 font-semibold text-violet-700
-            transition hover:bg-violet-50 dark:bg-violet-500 dark:text-white
-            dark:hover:bg-violet-400
+            rounded-full bg-amber-500 px-5 py-2.5 font-semibold text-[#0A0A0A]
+            transition hover:bg-amber-400
           "
         >
           Send Email
@@ -43,9 +41,8 @@ import { profile } from '../../data/profile';
           target="_blank"
           rel="noopener noreferrer"
           class="
-            rounded-full border border-white/30 px-5 py-2.5 font-medium
-            text-white transition hover:bg-white/10
-            dark:border-violet-400/40
+            rounded-full border border-white/25 px-5 py-2.5 font-medium
+            text-white transition hover:border-amber-400 hover:text-amber-400
           "
         >
           LinkedIn &nearr;

@@ -1,87 +1,179 @@
 ---
 import { profile } from '../../data/profile';
-import { withBase } from '../../utils/url';
+
+const techMarquee = [
+  'Oracle APEX',
+  'PL/SQL',
+  'SAP Integration',
+  'Vue.js',
+  'Node.js',
+  'Flutter & Dart',
+  'Python',
+  'PostgreSQL',
+  'REST API',
+  'MES Systems',
+];
 ---
 
-<section class="hero-glow relative z-10 border-b border-zinc-200/70 dark:border-zinc-800/80">
-  <div class="mx-auto grid max-w-5xl items-center gap-12 px-6 py-16 sm:py-24 lg:grid-cols-12">
-    <div class="lg:col-span-7" data-reveal>
-      <span class="badge-violet py-1">
-        {profile.role} &middot; {profile.location}
-      </span>
+<section
+  id="hero-section"
+  class="hero-canvas relative flex min-h-[100svh] flex-col justify-between overflow-hidden border-b border-zinc-200/80 pt-24"
+>
+  <!-- Breathing warm amber ambient glow -->
+  <div
+    class="hero-glow hero-glow-breathe pointer-events-none absolute inset-0"
+    aria-hidden="true"
+  ></div>
 
-      <h1 class="font-display mt-5 text-4xl font-extrabold tracking-tight text-zinc-900 sm:text-6xl dark:text-zinc-50">
-        Alexander <span class="text-violet-600 dark:text-violet-400">Jason</span>
+  <!-- Interactive cursor-following amber spotlight, illuminated dots & fading trail -->
+  <div
+    id="hero-spotlight"
+    class="hero-spotlight pointer-events-none absolute inset-0"
+    aria-hidden="true"
+  ></div>
+  <div
+    id="hero-amber-dots"
+    class="hero-amber-dots pointer-events-none absolute inset-0"
+    aria-hidden="true"
+  ></div>
+  <canvas
+    id="hero-trail-canvas"
+    class="pointer-events-none absolute inset-0 h-full w-full"
+    aria-hidden="true"
+  ></canvas>
+
+  <!-- Subtle bottom fade so dot grid blends cleanly into the edge -->
+  <div
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white to-transparent"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Main full-screen editorial greeting -->
+  <div
+    class="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-6 py-10 sm:py-14"
+  >
+    <div class="max-w-3xl">
+      <div class="hero-enter">
+        <span class="badge-amber gap-2 py-1.5 pl-2.5 pr-3.5 transition hover:border-amber-400 hover:bg-amber-100/70">
+          <span class="relative flex h-2 w-2">
+            <span
+              class="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-500 opacity-75"
+            ></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-amber-500"></span>
+          </span>
+          <span>{profile.role} &middot; {profile.location}</span>
+        </span>
+      </div>
+
+      <h1
+        class="
+          hero-enter hero-delay-1 group/greeting font-display mt-7 inline-block
+          cursor-default text-4xl font-extrabold leading-[1.06] tracking-tight
+          text-[#0A0A0A] sm:text-6xl lg:text-[5rem]
+        "
+      >
+        <span class="block font-bold text-zinc-500 transition-colors duration-300 group-hover/greeting:text-zinc-700">
+          Hi, I&rsquo;m
+        </span>
+        <span class="relative mt-1 inline-block">
+          <span
+            class="
+              pointer-events-none absolute -inset-x-4 -inset-y-2 -z-10
+              rounded-3xl bg-amber-400/0 blur-2xl transition duration-500
+              group-hover/greeting:bg-amber-400/20
+            "
+            aria-hidden="true"
+          ></span>
+          <span>Alexander </span>
+          <span class="relative inline-block text-amber-600 transition-colors duration-300 group-hover/greeting:text-amber-500">
+            Jason.
+            <span
+              class="
+                absolute -bottom-1 left-0 h-[5px] w-full origin-left scale-x-0
+                rounded-full bg-gradient-to-r from-amber-500 to-amber-400
+                transition-transform duration-500 ease-out
+                group-hover/greeting:scale-x-100
+              "
+              aria-hidden="true"
+            ></span>
+          </span>
+        </span>
       </h1>
 
-      <p class="mt-4 max-w-lg text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
-        Building enterprise web systems, SAP &amp; Oracle APEX platforms, and
-        modern apps at{' '}
-        <span class="font-medium text-zinc-900 dark:text-zinc-100">
+      <p
+        class="
+          hero-enter hero-delay-2 mt-6 max-w-2xl text-base leading-relaxed
+          text-zinc-600 sm:text-xl sm:leading-relaxed
+        "
+      >
+        Building enterprise operational systems, SAP &amp; Oracle APEX
+        platforms, and modern web &amp; mobile applications at{' '}
+        <span class="font-semibold text-[#0A0A0A]">
           PT Japfa Comfeed Indonesia Tbk
         </span>.
       </p>
 
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a href="#projects" class="btn-primary">View Projects &darr;</a>
-        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="btn-outline">
+      <div class="hero-enter hero-delay-3 mt-9 flex flex-wrap items-center gap-3">
+        <a href="#projects" class="btn-primary group px-6 py-3 text-sm">
+          <span>Explore My Work</span>
+          <span class="inline-block transition-transform duration-200 group-hover:translate-y-0.5">
+            &darr;
+          </span>
+        </a>
+        <a
+          href={profile.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline px-5 py-3"
+        >
           LinkedIn &nearr;
         </a>
-        <a href={profile.github} target="_blank" rel="noopener noreferrer" class="btn-outline">
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline px-5 py-3"
+        >
           GitHub &nearr;
         </a>
       </div>
     </div>
 
-    <!-- Layered showcase collage -->
-    <div class="relative hidden lg:col-span-5 lg:block" data-reveal="scale" data-reveal-delay="120">
-      <div class="relative mx-auto h-80 w-full max-w-md">
-        <div class="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-violet-200/60 via-purple-100/40 to-amber-100/50 blur-xl dark:from-violet-600/20 dark:via-purple-900/20 dark:to-amber-500/10"></div>
-
-        <a
-          href={withBase('/projects/imexs-web')}
-          class="card-surface group absolute left-0 top-0 w-72 -rotate-2 overflow-hidden shadow-md transition duration-300 hover:z-30 hover:rotate-0 hover:scale-105"
-        >
-          <img
-            src={withBase('/images/projects/imexs-web/thumbnail.png')}
-            alt="IMEXS WEB Preview"
-            class="aspect-[16/9] w-full object-cover object-center"
-          />
-          <div class="px-3 py-2 font-mono text-[10px] font-medium text-zinc-600 dark:text-zinc-300">
-            IMEXS WEB &middot; Dashboard
-          </div>
-        </a>
-
-        <a
-          href={withBase('/projects/zero-hunger')}
-          class="group absolute bottom-2 right-0 z-20 w-72 rotate-2 overflow-hidden rounded-2xl border border-violet-200 bg-white shadow-lg shadow-violet-600/10 transition duration-300 hover:z-30 hover:rotate-0 hover:scale-105 dark:border-violet-500/40 dark:bg-zinc-900"
-        >
-          <img
-            src={withBase('/images/projects/zero-hunger/thumbnail.png')}
-            alt="Zero Hunger Preview"
-            class="aspect-[16/9] w-full object-cover object-center"
-          />
-          <div class="flex items-center justify-between px-3 py-2 font-mono text-[10px] font-medium text-violet-700 dark:text-violet-300">
-            <span>Zero Hunger</span>
-            <span>Personal &rarr;</span>
-          </div>
-        </a>
-
-        <a
-          href={withBase('/projects/imex-mobile')}
-          class="animate-float-slow card-surface absolute -left-3 bottom-3 z-20 flex items-center gap-2 rounded-xl px-3 py-2 shadow-md transition hover:border-violet-300"
-        >
-          <img
-            src={withBase('/images/projects/imex-mobile/trolley-detail.png')}
-            alt="IMEXS Mobile"
-            class="h-10 w-6 rounded border border-zinc-200 object-cover dark:border-zinc-700"
-          />
-          <div class="font-mono text-[10px] leading-tight">
-            <p class="font-semibold text-zinc-900 dark:text-zinc-100">IMEXS Mobile</p>
-            <p class="text-violet-600 dark:text-violet-400">Flutter UI</p>
-          </div>
-        </a>
+    <!-- Subtle alive tech marquee strip -->
+    <div
+      class="
+        hero-enter hero-delay-4 marquee-mask mt-14 overflow-hidden border-y
+        border-zinc-200/70 bg-white/60 py-3 backdrop-blur-[2px] sm:mt-16
+      "
+      aria-label="Core technologies"
+    >
+      <div class="marquee-track items-center gap-8 font-mono text-xs text-zinc-500">
+        {[...techMarquee, ...techMarquee].map((item) => (
+          <span class="inline-flex items-center gap-8 whitespace-nowrap">
+            <span class="font-medium text-zinc-700">{item}</span>
+            <span class="h-1 w-1 rounded-full bg-amber-500/80" aria-hidden="true"></span>
+          </span>
+        ))}
       </div>
     </div>
   </div>
+
+  <!-- Bottom scroll-to-explore cue -->
+  <div class="hero-enter hero-delay-5 relative z-10 flex justify-center pb-6 pt-2">
+    <a
+      href="#projects"
+      class="group flex flex-col items-center gap-2 text-zinc-400 transition hover:text-[#0A0A0A]"
+    >
+      <span class="font-mono text-[10px] font-medium uppercase tracking-[0.22em]">
+        Scroll to explore
+      </span>
+      <span class="relative h-8 w-px overflow-hidden bg-zinc-200">
+        <span
+          class="scroll-line-runner absolute inset-x-0 top-0 h-5 w-px bg-amber-500"
+        ></span>
+      </span>
+    </a>
+  </div>
 </section>
+
+<script src="../../scripts/hero-interactive.ts"></script>
