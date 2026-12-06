@@ -8,58 +8,111 @@ interface Props {
 }
 
 const { personalProjects, workProjects } = Astro.props;
+const totalCount = personalProjects.length + workProjects.length;
 
 const shortTaglines: Record<string, string> = {
-  'zero-hunger': 'SDG 2 donation campaign & awareness web platform.',
-  'imexs-web': 'SAP Data Sync, PO Reporting & real-time ShopFloor dashboard.',
+  'zero-hunger':
+    'SDG 2 donation campaign & awareness web platform built with responsive UI and real-time donation tracking.',
+  'imexs-web':
+    'SAP Data Sync, PO Reporting & real-time ShopFloor dashboard for enterprise manufacturing operations.',
   'imexs-apex':
-    'Oracle APEX modules: UTA Log, StockOpname & Push to Batch SAP.',
-  'live-dashboard-aqua': 'Real-time employee PCS/Yield & shift TV monitor.',
+    'Oracle APEX & PL/SQL modules powering UTA Log, StockOpname Snapshots & Push to Batch SAP.',
+  'live-dashboard-aqua':
+    'Real-time employee PCS/Yield leaderboard & shift production monitor built for ShopFloor TV displays.',
   'imex-mobile':
-    'Flutter mobile UI for Trolley-to-Trolley shopfloor operations.',
+    'Flutter mobile UI streamlining Trolley-to-Trolley merge, transfer, and OID batch confirmation on the floor.',
 };
 ---
 
 <section id="projects" class="section-glow-left relative z-10">
-  <div class="mx-auto max-w-5xl px-6 py-16 sm:py-20">
-    <!-- Personal Project First -->
-    <div>
-      <div class="flex items-center justify-between">
-        <h2 class="section-title">Personal Project</h2>
-        <span class="font-mono text-xs font-medium text-amber-700">
-          Independent
-        </span>
+  <div class="mx-auto max-w-5xl px-6 py-20 sm:py-24">
+    <!-- Editorial Section Header + Interactive Filter Tabs -->
+    <div
+      data-reveal
+      class="flex flex-col justify-between gap-6 border-b border-zinc-200/80 pb-8 md:flex-row md:items-end"
+    >
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-amber-700">
+          01 / Selected Work
+        </p>
+        <h2 class="font-display mt-2 text-3xl font-extrabold tracking-tight text-[#0A0A0A] sm:text-4xl">
+          Projects &amp; Case Studies
+        </h2>
+        <p class="mt-2 max-w-xl text-sm leading-relaxed text-zinc-600">
+          A mix of independent web platforms and production-grade enterprise
+          systems built for manufacturing &amp; ERP/SAP operations.
+        </p>
       </div>
 
-      <div class="mt-5 grid gap-6 md:grid-cols-2">
-        {personalProjects.map((project) => (
-          <ProjectCard
-            project={project}
-            tagline={shortTaglines[project.id] ?? project.data.summary}
-            featured
-          />
-        ))}
+      <!-- Interactive Filter Pills -->
+      <div
+        class="inline-flex self-start rounded-full border border-zinc-200 bg-zinc-50 p-1 md:self-auto"
+        role="tablist"
+        aria-label="Filter projects by category"
+      >
+        <button
+          type="button"
+          data-filter-btn="all"
+          aria-pressed="true"
+          class="
+            filter-btn inline-flex cursor-pointer items-center gap-1.5
+            rounded-full bg-[#0A0A0A] px-3.5 py-1.5 font-mono text-xs
+            font-semibold text-white transition-all duration-200
+          "
+        >
+          <span>All</span>
+          <span class="text-amber-400">{totalCount}</span>
+        </button>
+        <button
+          type="button"
+          data-filter-btn="work"
+          aria-pressed="false"
+          class="
+            filter-btn inline-flex cursor-pointer items-center gap-1.5
+            rounded-full px-3.5 py-1.5 font-mono text-xs font-medium
+            text-zinc-600 transition-all duration-200 hover:text-[#0A0A0A]
+          "
+        >
+          <span>Work</span>
+          <span class="text-zinc-400">{workProjects.length}</span>
+        </button>
+        <button
+          type="button"
+          data-filter-btn="personal"
+          aria-pressed="false"
+          class="
+            filter-btn inline-flex cursor-pointer items-center gap-1.5
+            rounded-full px-3.5 py-1.5 font-mono text-xs font-medium
+            text-zinc-600 transition-all duration-200 hover:text-[#0A0A0A]
+          "
+        >
+          <span>Personal</span>
+          <span class="text-zinc-400">{personalProjects.length}</span>
+        </button>
       </div>
     </div>
 
-    <!-- Work Projects Second -->
-    <div class="mt-14">
-      <div class="flex items-center justify-between">
-        <h2 class="section-title">Work Projects</h2>
-        <span class="font-mono text-xs text-zinc-500">
-          Enterprise &amp; ShopFloor
-        </span>
-      </div>
+    <!-- Unified Curated Grid -->
+    <div id="projects-grid" class="mt-10 grid gap-6 md:grid-cols-2">
+      {personalProjects.map((project, idx) => (
+        <ProjectCard
+          project={project}
+          tagline={shortTaglines[project.id] ?? project.data.summary}
+          index={idx + 1}
+          featured
+        />
+      ))}
 
-      <div class="mt-5 grid gap-6 md:grid-cols-2">
-        {workProjects.map((project, idx) => (
-          <ProjectCard
-            project={project}
-            tagline={shortTaglines[project.id] ?? project.data.summary}
-            delay={(idx % 2) * 100}
-          />
-        ))}
-      </div>
+      {workProjects.map((project, idx) => (
+        <ProjectCard
+          project={project}
+          tagline={shortTaglines[project.id] ?? project.data.summary}
+          index={personalProjects.length + idx + 1}
+          delay={(idx % 2) * 100}
+        />
+      ))}
     </div>
   </div>
 </section>
+
+<script src="../../scripts/project-filter.ts"></script>

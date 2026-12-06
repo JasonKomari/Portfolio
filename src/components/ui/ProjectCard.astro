@@ -5,33 +5,48 @@ import { withBase } from '../../utils/url';
 interface Props {
   project: CollectionEntry<'projects'>;
   tagline: string;
+  index: number;
   featured?: boolean;
   delay?: number;
 }
 
-const { project, tagline, featured = false, delay = 0 } = Astro.props;
+const {
+  project,
+  tagline,
+  index,
+  featured = false,
+  delay = 0,
+} = Astro.props;
+
 const totalShots = project.data.gallery.reduce(
   (acc, g) => acc + g.images.length,
   0
 );
+
+const indexLabel = String(index).padStart(2, '0');
+const filterGroup =
+  project.data.category === 'Personal Project' ? 'personal' : 'work';
 ---
 
 <a
   href={withBase(`/projects/${project.id}`)}
+  data-project-card
+  data-category={filterGroup}
   data-reveal
   data-reveal-delay={delay}
   class:list={[
-    'group',
+    'group relative transition-all duration-300',
     featured
       ? 'card-featured-dark md:col-span-2 md:grid md:grid-cols-12'
       : 'card-interactive flex flex-col',
   ]}
 >
+  <!-- Thumbnail Frame -->
   <div
     class:list={[
       'relative aspect-[16/9] overflow-hidden',
       featured
-        ? 'bg-zinc-900 md:col-span-7 md:border-r md:border-zinc-800'
+        ? 'bg-zinc-900 md:col-span-7 md:border-r md:border-zinc-800/90'
         : 'border-b border-zinc-100 bg-zinc-100',
     ]}
   >
@@ -39,30 +54,85 @@ const totalShots = project.data.gallery.reduce(
       src={withBase(project.data.thumbnail)}
       alt={project.data.title}
       loading="lazy"
-      class="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.03]"
+      class="h-full w-full object-cover object-center transition duration-500 ease-out group-hover:scale-[1.04]"
     />
+
+    <!-- Subtle vignette on hover -->
+    <div
+      class="
+        pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35
+        via-transparent to-transparent opacity-0 transition-opacity duration-300
+        group-hover:opacity-100
+      "
+      aria-hidden="true"
+    ></div>
+
+    <!-- Index pill top-left -->
+    <span
+      class="
+        absolute left-3 top-3 rounded-full bg-[#0A0A0A]/80 px-2.5 py-0.5
+        font-mono text-[11px] font-semibold text-amber-400 backdrop-blur-xs
+      "
+    >
+      {indexLabel}
+    </span>
+
+    <!-- Hover action pill bottom-left -->
+    <span
+      class="
+        absolute bottom-3 left-3 inline-flex translate-y-1.5 items-center gap-1
+        rounded-full bg-amber-500 px-3 py-1 font-mono text-[11px] font-semibold
+        text-[#0A0A0A] opacity-0 shadow-md transition-all duration-300
+        group-hover:translate-y-0 group-hover:opacity-100
+      "
+    >
+      View Case Study &nearr;
+    </span>
+
     {totalShots > 0 && <span class="screen-pill">{totalShots} screens</span>}
   </div>
 
-  <div class:list={['flex flex-1 flex-col justify-between', featured ? 'p-6 md:col-span-5' : 'p-5']}>
+  <!-- Card Body -->
+  <div
+    class:list={[
+      'flex flex-1 flex-col justify-between',
+      featured ? 'p-6 sm:p-7 md:col-span-5' : 'p-5 sm:p-6',
+    ]}
+  >
     <div>
-      {featured ? (
-        <span class="inline-flex items-center rounded-full bg-amber-500/15 px-2.5 py-0.5 font-mono text-xs font-medium text-amber-400">
-          Featured &middot; {project.data.year}
+      <div class="flex items-center justify-between gap-2">
+        {featured ? (
+          <span
+            class="
+              inline-flex items-center gap-1.5 rounded-full bg-amber-500/15
+              px-2.5 py-0.5 font-mono text-[11px] font-medium text-amber-400
+              ring-1 ring-amber-400/25
+            "
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+            Featured &middot; Personal
+          </span>
+        ) : (
+          <span class="font-mono text-[11px] font-medium text-amber-700">
+            {project.data.role}
+          </span>
+        )}
+        <span
+          class:list={[
+            'font-mono text-[11px]',
+            featured ? 'text-zinc-400' : 'text-zinc-400',
+          ]}
+        >
+          {project.data.year}
         </span>
-      ) : (
-        <div class="flex items-center justify-between font-mono text-[11px] text-zinc-500">
-          <span>{project.data.role}</span>
-          <span>{project.data.year}</span>
-        </div>
-      )}
+      </div>
 
       <h3
         class:list={[
-          'font-display mt-2 font-bold transition',
+          'font-display mt-3 font-bold tracking-tight transition-colors duration-200',
           featured
-            ? 'text-2xl text-white group-hover:text-amber-400'
-            : 'text-lg text-[#0A0A0A] group-hover:text-amber-600',
+            ? 'text-2xl text-white group-hover:text-amber-400 sm:text-[1.65rem]'
+            : 'text-xl text-[#0A0A0A] group-hover:text-amber-600',
         ]}
       >
         {project.data.title}
@@ -70,35 +140,70 @@ const totalShots = project.data.gallery.reduce(
 
       <p
         class:list={[
-          'mt-2 text-sm',
-          featured ? 'text-zinc-400' : 'text-zinc-600',
+          'mt-2.5 text-sm leading-relaxed',
+          featured ? 'text-zinc-300/90' : 'text-zinc-600',
         ]}
       >
         {tagline}
       </p>
+
+      <!-- Tech stack chips -->
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        {project.data.tech.slice(0, featured ? 4 : 3).map((tech) => (
+          <span
+            class:list={[
+              'rounded-md px-2 py-0.5 font-mono text-[11px]',
+              featured
+                ? 'bg-white/10 text-zinc-200 ring-1 ring-white/10'
+                : 'bg-zinc-100 text-zinc-700 transition-colors group-hover:bg-amber-50 group-hover:text-amber-900',
+            ]}
+          >
+            {tech}
+          </span>
+        ))}
+      </div>
     </div>
 
+    <!-- Bottom interactive footer -->
     <div
       class:list={[
-        'mt-5 flex items-center justify-between border-t pt-3.5 text-xs',
+        'mt-6 flex items-center justify-between border-t pt-4',
         featured ? 'border-zinc-800' : 'border-zinc-100',
       ]}
     >
       <span
         class:list={[
-          'font-mono text-[11px]',
-          featured ? 'text-zinc-400' : 'text-zinc-500',
+          'font-mono text-xs font-semibold transition-colors',
+          featured
+            ? 'text-amber-400 group-hover:text-amber-300'
+            : 'text-[#0A0A0A] group-hover:text-amber-600',
         ]}
       >
-        {project.data.tech.slice(0, 3).join(' · ')}
+        {featured ? 'Explore Project' : 'Read Case Study'}
       </span>
+
       <span
         class:list={[
-          'font-semibold transition group-hover:translate-x-0.5',
-          featured ? 'text-amber-400' : 'text-amber-700',
+          'inline-flex h-8 w-8 items-center justify-center rounded-full border transition-all duration-300',
+          featured
+            ? 'border-zinc-700 bg-zinc-900 text-amber-400 group-hover:border-amber-400 group-hover:bg-amber-500 group-hover:text-[#0A0A0A]'
+            : 'border-zinc-200 bg-white text-[#0A0A0A] group-hover:border-[#0A0A0A] group-hover:bg-[#0A0A0A] group-hover:text-amber-400',
         ]}
+        aria-hidden="true"
       >
-        Details &rarr;
+        <svg
+          class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2.2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M7 17L17 7M9 7h8v8"
+          />
+        </svg>
       </span>
     </div>
   </div>
