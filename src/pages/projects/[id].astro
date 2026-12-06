@@ -1,0 +1,159 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectHeader from '../../components/project/ProjectHeader.astro';
+import ProjectGallery from '../../components/project/ProjectGallery.astro';
+import ProjectNav from '../../components/project/ProjectNav.astro';
+import ImageLightbox from '../../components/ui/ImageLightbox.astro';
+import { profile } from '../../data/profile';
+import { withBase } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const allProjects = (await getCollection('projects')).sort(
+    (a, b) => a.data.order - b.data.order
+  );
+
+  return allProjects.map((project, index) => ({
+    params: { id: project.id },
+    props: {
+      project,
+      prevProject:
+        allProjects[(index - 1 + allProjects.length) % allProjects.length],
+      nextProject: allProjects[(index + 1) % allProjects.length],
+    },
+  }));
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+const { Content } = await render(project);
+
+const allImages = project.data.gallery.flatMap((group) =>
+  group.images.map((img) => ({
+    src: withBase(img.src),
+    caption: img.caption,
+    section: group.section,
+  }))
+);
+---
+
+<BaseLayout
+  title={`${project.data.title} — ${profile.shortName}`}
+  description={project.data.summary}
+>
+  <ProjectHeader project={project} totalImages={allImages.length} />
+
+  <article class="mx-auto max-w-5xl px-6 py-12 sm:py-16">
+    <!-- Featured Cover Preview -->
+    <div
+      class="
+        overflow-hidden rounded-3xl border border-zinc-200 bg-[#F7F5FF]
+        shadow-lg shadow-violet-600/5 dark:border-zinc-800 dark:bg-zinc-900
+      "
+    >
+      <button
+        type="button"
+        data-lightbox-index="0"
+        class="
+          lightbox-trigger group relative block w-full cursor-zoom-in
+          overflow-hidden
+        "
+      >
+        <img
+          src={withBase(project.data.thumbnail)}
+          alt={project.data.title}
+          class="aspect-[16/9] w-full object-cover object-center transition duration-500 group-hover:scale-[1.01]"
+        />
+        <span
+          class="
+            absolute bottom-4 right-4 rounded-full bg-zinc-900/80 px-3 py-1.5
+            font-mono text-xs text-white opacity-90 backdrop-blur-xs
+            transition group-hover:bg-violet-600
+          "
+        >
+          Click to zoom &nearr;
+        </span>
+      </button>
+    </div>
+
+    {project.data.confidentialNote && (
+      <div
+        class="
+          mt-6 flex items-center gap-3 rounded-2xl border
+          border-violet-200/80 bg-[#FAF9FF] px-5 py-3.5 text-xs
+          leading-relaxed text-zinc-600 dark:border-violet-500/20
+          dark:bg-violet-500/5 dark:text-zinc-400
+        "
+      >
+        <span
+          class="
+            rounded-full bg-violet-100 px-2 py-0.5 font-mono text-[11px]
+            font-semibold text-violet-700 dark:bg-violet-500/20
+            dark:text-violet-300
+          "
+        >
+          Privacy
+        </span>
+        <p>{project.data.confidentialNote}</p>
+      </div>
+    )}
+
+    <!-- Overview & Key Highlights Split -->
+    <div class="mt-12 grid gap-8 lg:grid-cols-12">
+      <div class="prose-content lg:col-span-7">
+        <Content />
+      </div>
+
+      {project.data.highlights.length > 0 && (
+        <aside class="lg:col-span-5">
+          <div
+            class="
+              sticky top-24 rounded-2xl border border-zinc-200 bg-[#FAF9FF]
+              p-6 dark:border-zinc-800 dark:bg-zinc-900/70
+            "
+          >
+            <h2
+              class="
+                font-mono text-xs font-semibold uppercase tracking-wider
+                text-violet-600 dark:text-violet-400
+              "
+            >
+              Key Highlights
+            </h2>
+            <ul
+              class="
+                mt-4 space-y-3 text-sm leading-relaxed text-zinc-700
+                dark:text-zinc-300
+              "
+            >
+              {project.data.highlights.map((item, i) => (
+                <li class="flex gap-3">
+                  <span
+                    class="
+                      mt-0.5 inline-flex h-5 w-5 shrink-0 items-center
+                      justify-center rounded-full bg-violet-600/10 font-mono
+                      text-[11px] font-semibold text-violet-700
+                      dark:bg-violet-500/20 dark:text-violet-300
+                    "
+                  >
+                    {i + 1}
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      )}
+    </div>
+  </article>
+
+  {project.data.gallery.length > 0 && (
+    <ProjectGallery
+      gallery={project.data.gallery}
+      portrait={project.data.portrait}
+    />
+  )}
+
+  <ProjectNav prevProject={prevProject} nextProject={nextProject} />
+  <ImageLightbox images={allImages} />
+</BaseLayout>

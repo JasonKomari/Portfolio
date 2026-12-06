@@ -1,0 +1,87 @@
+---
+import { profile } from '../../data/profile';
+import { withBase } from '../../utils/url';
+---
+
+<section class="hero-glow relative z-10 border-b border-zinc-200/70 dark:border-zinc-800/80">
+  <div class="mx-auto grid max-w-5xl items-center gap-12 px-6 py-16 sm:py-24 lg:grid-cols-12">
+    <div class="lg:col-span-7" data-reveal>
+      <span class="badge-violet py-1">
+        {profile.role} &middot; {profile.location}
+      </span>
+
+      <h1 class="font-display mt-5 text-4xl font-extrabold tracking-tight text-zinc-900 sm:text-6xl dark:text-zinc-50">
+        Alexander <span class="text-violet-600 dark:text-violet-400">Jason</span>
+      </h1>
+
+      <p class="mt-4 max-w-lg text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
+        Building enterprise web systems, SAP &amp; Oracle APEX platforms, and
+        modern apps at{' '}
+        <span class="font-medium text-zinc-900 dark:text-zinc-100">
+          PT Japfa Comfeed Indonesia Tbk
+        </span>.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="#projects" class="btn-primary">View Projects &darr;</a>
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="btn-outline">
+          LinkedIn &nearr;
+        </a>
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" class="btn-outline">
+          GitHub &nearr;
+        </a>
+      </div>
+    </div>
+
+    <!-- Layered showcase collage -->
+    <div class="relative hidden lg:col-span-5 lg:block" data-reveal="scale" data-reveal-delay="120">
+      <div class="relative mx-auto h-80 w-full max-w-md">
+        <div class="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-violet-200/60 via-purple-100/40 to-amber-100/50 blur-xl dark:from-violet-600/20 dark:via-purple-900/20 dark:to-amber-500/10"></div>
+
+        <a
+          href={withBase('/projects/imexs-web')}
+          class="card-surface group absolute left-0 top-0 w-72 -rotate-2 overflow-hidden shadow-md transition duration-300 hover:z-30 hover:rotate-0 hover:scale-105"
+        >
+          <img
+            src={withBase('/images/projects/imexs-web/thumbnail.png')}
+            alt="IMEXS WEB Preview"
+            class="aspect-[16/9] w-full object-cover object-center"
+          />
+          <div class="px-3 py-2 font-mono text-[10px] font-medium text-zinc-600 dark:text-zinc-300">
+            IMEXS WEB &middot; Dashboard
+          </div>
+        </a>
+
+        <a
+          href={withBase('/projects/zero-hunger')}
+          class="group absolute bottom-2 right-0 z-20 w-72 rotate-2 overflow-hidden rounded-2xl border border-violet-200 bg-white shadow-lg shadow-violet-600/10 transition duration-300 hover:z-30 hover:rotate-0 hover:scale-105 dark:border-violet-500/40 dark:bg-zinc-900"
+        >
+          <img
+            src={withBase('/images/projects/zero-hunger/thumbnail.png')}
+            alt="Zero Hunger Preview"
+            class="aspect-[16/9] w-full object-cover object-center"
+          />
+          <div class="flex items-center justify-between px-3 py-2 font-mono text-[10px] font-medium text-violet-700 dark:text-violet-300">
+            <span>Zero Hunger</span>
+            <span>Personal &rarr;</span>
+          </div>
+        </a>
+
+        <a
+          href={withBase('/projects/imex-mobile')}
+          class="animate-float-slow card-surface absolute -left-3 bottom-3 z-20 flex items-center gap-2 rounded-xl px-3 py-2 shadow-md transition hover:border-violet-300"
+        >
+          <img
+            src={withBase('/images/projects/imex-mobile/trolley-detail.png')}
+            alt="IMEXS Mobile"
+            class="h-10 w-6 rounded border border-zinc-200 object-cover dark:border-zinc-700"
+          />
+          <div class="font-mono text-[10px] leading-tight">
+            <p class="font-semibold text-zinc-900 dark:text-zinc-100">IMEXS Mobile</p>
+            <p class="text-violet-600 dark:text-violet-400">Flutter UI</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,152 @@
+---
+import { withBase } from '../../utils/url';
+
+interface GalleryGroup {
+  section: string;
+  description?: string;
+  images: { src: string; caption: string }[];
+}
+
+interface Props {
+  gallery: GalleryGroup[];
+  portrait?: boolean;
+}
+
+const { gallery, portrait = false } = Astro.props;
+
+const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+
+let imageIndexCounter = 0;
+---
+
+<section
+  class="
+    section-glow-right border-t border-zinc-200/80 dark:border-zinc-800/80
+  "
+>
+  <div class="mx-auto max-w-5xl px-6 py-14 sm:py-16">
+    <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+      <div>
+        <p
+          class="
+            font-mono text-xs font-semibold uppercase tracking-wider
+            text-violet-600 dark:text-violet-400
+          "
+        >
+          Visual Walkthrough
+        </p>
+        <h2
+          class="
+            font-display mt-1 text-2xl font-bold tracking-tight text-zinc-900
+            sm:text-3xl dark:text-zinc-50
+          "
+        >
+          Features &amp; Interface Gallery
+        </h2>
+      </div>
+      <p class="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+        Click any screen to open fullscreen lightbox
+      </p>
+    </div>
+
+    <div class="mt-10 space-y-14">
+      {gallery.map((group, groupIdx) => (
+        <div id={slugify(group.section)} class="scroll-mt-24">
+          <div class="flex items-center gap-3">
+            <span
+              class="
+                inline-flex h-7 w-7 items-center justify-center rounded-lg
+                bg-violet-100 font-mono text-xs font-bold text-violet-700
+                dark:bg-violet-500/20 dark:text-violet-300
+              "
+            >
+              0{groupIdx + 1}
+            </span>
+            <h3
+              class="
+                font-display text-xl font-bold text-zinc-900 dark:text-zinc-100
+              "
+            >
+              {group.section}
+            </h3>
+          </div>
+
+          {group.description && (
+            <p
+              class="
+                mt-2 max-w-3xl text-sm leading-relaxed text-zinc-600
+                dark:text-zinc-400
+              "
+            >
+              {group.description}
+            </p>
+          )}
+
+          <div class="mt-5 grid gap-6 sm:grid-cols-2">
+            {group.images.map((img) => {
+              const idx = imageIndexCounter++;
+              return (
+                <figure
+                  data-reveal
+                  data-reveal-delay={(idx % 2) * 90}
+                  class="
+                    group overflow-hidden rounded-2xl border border-zinc-200
+                    bg-white transition hover:-translate-y-0.5
+                    hover:border-violet-300 hover:shadow-lg
+                    hover:shadow-violet-600/8 dark:border-zinc-800
+                    dark:bg-zinc-900/70 dark:hover:border-violet-500/50
+                  "
+                >
+                  <button
+                    type="button"
+                    data-lightbox-index={idx}
+                    class="
+                      lightbox-trigger relative block w-full cursor-zoom-in
+                      overflow-hidden bg-[#F7F5FF] text-left dark:bg-zinc-950
+                    "
+                  >
+                    <img
+                      src={withBase(img.src)}
+                      alt={img.caption}
+                      loading="lazy"
+                      class:list={[
+                        'w-full transition duration-300',
+                        'group-hover:scale-[1.02]',
+                        portrait
+                          ? 'aspect-[4/5] object-contain p-4'
+                          : 'aspect-[16/9] object-cover object-top',
+                      ]}
+                    />
+                    <span
+                      class="
+                        absolute right-3 top-3 rounded-full bg-zinc-900/75
+                        px-2.5 py-1 font-mono text-[10px] text-white
+                        opacity-0 backdrop-blur-xs transition
+                        group-hover:opacity-100
+                      "
+                    >
+                      Zoom &nearr;
+                    </span>
+                  </button>
+                  <figcaption
+                    class="
+                      border-t border-zinc-100 px-4 py-3.5 text-xs
+                      leading-relaxed text-zinc-600 dark:border-zinc-800
+                      dark:text-zinc-400
+                    "
+                  >
+                    {img.caption}
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

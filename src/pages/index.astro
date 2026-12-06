@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import ProjectsSection from '../components/sections/ProjectsSection.astro';
+import ExperienceSection from '../components/sections/ExperienceSection.astro';
+import SkillsSection from '../components/sections/SkillsSection.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const personalProjects = projects.filter(
+  (p) => p.data.category === 'Personal Project'
+);
+const workProjects = projects.filter(
+  (p) => p.data.category === 'Work Project'
+);
+---
+
+<BaseLayout>
+  <div class="relative overflow-x-clip">
+    <HeroSection />
+    <ProjectsSection
+      personalProjects={personalProjects}
+      workProjects={workProjects}
+    />
+    <ExperienceSection />
+    <SkillsSection />
+    <ContactSection />
+  </div>
+</BaseLayout>
