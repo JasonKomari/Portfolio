@@ -8,6 +8,6 @@ export default defineConfig({
   base: '/Portfolio',
   integrations: [sitemap()],
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [/** @type {any} */ (tailwindcss())],
   },
 });
