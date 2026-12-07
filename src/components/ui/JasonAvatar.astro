@@ -1,0 +1,92 @@
+---
+import { withBase } from '../../utils/url';
+
+interface Props {
+  variant?: 'hero' | 'guide';
+  trackEyes?: boolean;
+  class?: string;
+}
+
+const {
+  variant = 'hero',
+  trackEyes = variant === 'hero',
+  class: className = '',
+} = Astro.props;
+
+const isHero = variant === 'hero';
+const imgSrc = isHero
+  ? withBase('/images/avatar/jason-hero.png')
+  : withBase('/images/avatar/jason-guide.png');
+
+// Exact eye center percentages computed from the processed avatar PNGs
+const leftEye = isHero
+  ? { left: '38.16%', top: '30.22%' }
+  : { left: '38.16%', top: '48.18%' };
+const rightEye = isHero
+  ? { left: '62.71%', top: '29.36%' }
+  : { left: '62.71%', top: '46.82%' };
+
+// Eye socket width/height relative to container so pupils clamp cleanly inside the drawn circles
+const socketClass = isHero
+  ? 'w-[10.8%] h-[5.2%]'
+  : 'w-[10.8%] h-[8.3%]';
+
+const pupilSizeClass = isHero
+  ? 'w-[28%] aspect-square min-w-[6px]'
+  : 'w-[30%] aspect-square min-w-[4px]';
+---
+
+<div
+  class:list={[
+    'relative inline-block select-none',
+    isHero ? 'aspect-[527/912]' : 'aspect-[527/572]',
+    className,
+  ]}
+>
+  <img
+    src={imgSrc}
+    alt="Illustrated portrait of Alexander Jason waving"
+    draggable="false"
+    class="block h-full w-full object-contain"
+  />
+
+  <!-- Left eye socket + pupil -->
+  <span
+    data-eye-socket={trackEyes ? '' : undefined}
+    style={`left: ${leftEye.left}; top: ${leftEye.top};`}
+    class:list={[
+      'pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center',
+      socketClass,
+    ]}
+    aria-hidden="true"
+  >
+    <span
+      data-eye-pupil={trackEyes ? '' : undefined}
+      class:list={[
+        'block rounded-full bg-[#0A0A0A]',
+        trackEyes && 'will-change-transform',
+        pupilSizeClass,
+      ]}
+    ></span>
+  </span>
+
+  <!-- Right eye socket + pupil -->
+  <span
+    data-eye-socket={trackEyes ? '' : undefined}
+    style={`left: ${rightEye.left}; top: ${rightEye.top};`}
+    class:list={[
+      'pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center',
+      socketClass,
+    ]}
+    aria-hidden="true"
+  >
+    <span
+      data-eye-pupil={trackEyes ? '' : undefined}
+      class:list={[
+        'block rounded-full bg-[#0A0A0A]',
+        trackEyes && 'will-change-transform',
+        pupilSizeClass,
+      ]}
+    ></span>
+  </span>
+</div>

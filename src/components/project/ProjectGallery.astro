@@ -23,14 +23,14 @@ const slugify = (s: string) =>
 let imageIndexCounter = 0;
 ---
 
-<section class="section-glow-right border-t border-zinc-200/80">
-  <div class="mx-auto max-w-5xl px-6 py-14 sm:py-16">
+<section class="border-t-[1.5px] border-[#0A0A0A] bg-white">
+  <div class="mx-auto max-w-5xl px-6 py-14 sm:px-10 sm:py-16">
     <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
       <div>
-        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-700">
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500">
           Visual Walkthrough
         </p>
-        <h2 class="font-display mt-1 text-2xl font-bold tracking-tight text-[#0A0A0A] sm:text-3xl">
+        <h2 class="font-display mt-1 text-2xl font-extrabold tracking-tight text-[#0A0A0A] sm:text-3xl">
           Features &amp; Interface Gallery
         </h2>
       </div>
@@ -46,7 +46,8 @@ let imageIndexCounter = 0;
             <span
               class="
                 inline-flex h-7 w-7 items-center justify-center rounded-lg
-                bg-[#0A0A0A] font-mono text-xs font-bold text-amber-400
+                border border-[#0A0A0A] bg-[#F3D37A] font-mono text-xs
+                font-bold text-[#0A0A0A]
               "
             >
               0{groupIdx + 1}
@@ -69,18 +70,15 @@ let imageIndexCounter = 0;
                 <figure
                   data-reveal
                   data-reveal-delay={(idx % 2) * 90}
-                  class="
-                    group overflow-hidden rounded-2xl border border-zinc-200
-                    bg-white transition hover:-translate-y-0.5
-                    hover:border-[#0A0A0A] hover:shadow-lg hover:shadow-black/8
-                  "
+                  class="card-interactive group"
                 >
                   <button
                     type="button"
                     data-lightbox-index={idx}
                     class="
                       lightbox-trigger relative block w-full cursor-zoom-in
-                      overflow-hidden bg-zinc-100 text-left
+                      overflow-hidden border-b-[1.5px] border-[#0A0A0A]
+                      bg-zinc-100 text-left
                     "
                   >
                     <img
@@ -98,7 +96,7 @@ let imageIndexCounter = 0;
                     <span
                       class="
                         absolute right-3 top-3 rounded-full bg-[#0A0A0A]/85
-                        px-2.5 py-1 font-mono text-[10px] text-amber-400
+                        px-2.5 py-1 font-mono text-[10px] text-white
                         opacity-0 backdrop-blur-xs transition
                         group-hover:opacity-100
                       "
@@ -106,7 +104,7 @@ let imageIndexCounter = 0;
                       Zoom &nearr;
                     </span>
                   </button>
-                  <figcaption class="border-t border-zinc-100 px-4 py-3.5 text-xs leading-relaxed text-zinc-600">
+                  <figcaption class="px-4 py-3.5 text-xs leading-relaxed text-zinc-700">
                     {img.caption}
                   </figcaption>
                 </figure>

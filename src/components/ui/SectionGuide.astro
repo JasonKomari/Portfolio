@@ -1,0 +1,129 @@
+---
+import { withBase } from '../../utils/url';
+
+type GuidePose = 'point' | 'idea' | 'wave' | 'surprised' | 'thinking' | 'thinking-left' | 'celebrate';
+
+interface Props {
+  label?: string;
+  message: string;
+  side?: 'left' | 'right';
+  pose?: GuidePose;
+  clipEdge?: boolean;
+  positionClass?: string;
+}
+
+const {
+  label = 'Jason',
+  message,
+  side = 'left',
+  pose = 'point',
+  clipEdge = pose === 'point',
+  positionClass = 'xl:top-1/2 xl:-translate-y-1/2',
+} = Astro.props;
+
+const isLeft = side === 'left';
+
+const poseMap: Record<GuidePose, string> = {
+  point: '/images/avatar/jason-point-full.png',
+  idea: '/images/avatar/jason-idea.png',
+  wave: '/images/avatar/jason-wave-full.png',
+  surprised: '/images/avatar/jason-surprised.png',
+  thinking: '/images/avatar/jason-thinking.png',
+  'thinking-left': '/images/avatar/jason-thinking-left.png',
+  celebrate: '/images/avatar/jason-celebrate.png',
+};
+
+const imgSrc = withBase(poseMap[pose]);
+const mirrorForRight = !isLeft && pose === 'point';
+
+const imgSizeClass = 'h-52 w-auto 2xl:h-64';
+
+const horizontalPosClass = clipEdge
+  ? isLeft
+    ? '-ml-14 2xl:-ml-16'
+    : '-mr-14 2xl:-mr-16'
+  : isLeft
+    ? 'ml-4 2xl:ml-8'
+    : 'mr-4 2xl:mr-8';
+---
+
+<!-- Desktop (xl+): Full-body Jason in the left or right margin -->
+<aside
+  data-reveal={isLeft ? 'left' : 'right'}
+  class:list={[
+    'pointer-events-none absolute z-20 hidden flex-col xl:flex',
+    positionClass,
+    isLeft ? 'left-0 items-start' : 'right-0 items-end',
+  ]}
+  aria-label={`${label} guide`}
+>
+  <div
+    class:list={[
+      'speech-bubble-down mb-4 max-w-[164px] rounded-2xl border-[1.5px] border-[#0A0A0A] bg-white px-3.5 py-2.5 text-left shadow-[3px_3px_0_#0A0A0A] 2xl:max-w-[215px] 2xl:px-4 2xl:py-3',
+      isLeft ? 'ml-3 2xl:ml-6' : 'mr-3 2xl:mr-6',
+    ]}
+  >
+    <p class="font-mono text-[9px] font-bold uppercase tracking-widest text-zinc-500">
+      {label} says:
+    </p>
+    <p class="mt-0.5 text-xs leading-snug text-[#0A0A0A] 2xl:text-[13px]">
+      {message}
+    </p>
+  </div>
+
+  <img
+    src={imgSrc}
+    alt={`Jason ${pose} pose`}
+    draggable="false"
+    class:list={[
+      'select-none object-contain',
+      imgSizeClass,
+      horizontalPosClass,
+      mirrorForRight && '-scale-x-100',
+    ]}
+  />
+</aside>
+
+<!-- Mobile & Tablet (< xl): Compact inline guide above section content -->
+<div
+  data-reveal={isLeft ? 'left' : 'right'}
+  class:list={[
+    'mx-auto mb-8 flex max-w-5xl items-end gap-3 px-6 sm:gap-4 sm:px-10 xl:hidden',
+    !isLeft && 'justify-end',
+  ]}
+>
+  {isLeft && (
+    <img
+      src={imgSrc}
+      alt={`Jason ${pose} pose`}
+      draggable="false"
+      class="h-24 w-auto shrink-0 select-none object-contain sm:h-28"
+    />
+  )}
+
+  <div
+    class:list={[
+      'mb-2 max-w-md rounded-2xl border-[1.5px] border-[#0A0A0A] bg-white px-4 py-3 shadow-[3px_3px_0_#0A0A0A]',
+      isLeft ? 'speech-bubble-left' : 'speech-bubble-right',
+    ]}
+  >
+    <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+      {label} says:
+    </p>
+    <p class="mt-0.5 text-sm leading-relaxed text-[#0A0A0A]">
+      {message}
+    </p>
+  </div>
+
+  {!isLeft && (
+    <img
+      src={imgSrc}
+      alt={`Jason ${pose} pose`}
+      draggable="false"
+      class:list={[
+        'h-24 w-auto shrink-0 select-none object-contain sm:h-28',
+        mirrorForRight && '-scale-x-100',
+      ]}
+    />
+  )}
+</div>

@@ -42,12 +42,12 @@ const allImages = project.data.gallery.flatMap((group) =>
 >
   <ProjectHeader project={project} totalImages={allImages.length} />
 
-  <article class="mx-auto max-w-5xl px-6 py-12 sm:py-16">
+  <article class="mx-auto max-w-5xl px-6 py-12 sm:px-10 sm:py-16">
     <!-- Featured Cover Preview -->
     <div
       class="
-        overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-100
-        shadow-lg shadow-black/5
+        overflow-hidden rounded-2xl border-[1.5px] border-[#0A0A0A]
+        bg-zinc-100 shadow-[5px_5px_0_#0A0A0A]
       "
     >
       <button
@@ -65,9 +65,10 @@ const allImages = project.data.gallery.flatMap((group) =>
         />
         <span
           class="
-            absolute bottom-4 right-4 rounded-full bg-[#0A0A0A]/85 px-3 py-1.5
-            font-mono text-xs text-white opacity-90 backdrop-blur-xs
-            transition group-hover:bg-amber-500 group-hover:text-[#0A0A0A]
+            absolute bottom-4 right-4 rounded-full border border-white/25
+            bg-[#0A0A0A]/85 px-3 py-1.5 font-mono text-xs text-white
+            opacity-90 backdrop-blur-xs transition group-hover:bg-white
+            group-hover:text-[#0A0A0A]
           "
         >
           Click to zoom &nearr;
@@ -78,16 +79,12 @@ const allImages = project.data.gallery.flatMap((group) =>
     {project.data.confidentialNote && (
       <div
         class="
-          mt-6 flex items-center gap-3 rounded-2xl border border-amber-200/90
-          bg-amber-50/70 px-5 py-3.5 text-xs leading-relaxed text-zinc-700
+          mt-6 flex items-center gap-3 rounded-2xl border-[1.5px]
+          border-[#0A0A0A] bg-zinc-50 px-5 py-3.5 text-xs leading-relaxed
+          text-zinc-700
         "
       >
-        <span
-          class="
-            rounded-full bg-[#0A0A0A] px-2.5 py-0.5 font-mono text-[11px]
-            font-semibold text-amber-400
-          "
-        >
+        <span class="badge-solid shrink-0 text-[11px]">
           Privacy
         </span>
         <p>{project.data.confidentialNote}</p>
@@ -104,21 +101,21 @@ const allImages = project.data.gallery.flatMap((group) =>
         <aside class="lg:col-span-5">
           <div
             class="
-              sticky top-24 rounded-2xl border border-zinc-900 bg-[#0A0A0A]
-              p-6 text-white shadow-lg shadow-black/15
+              sticky top-24 rounded-2xl border-[1.5px] border-[#0A0A0A]
+              bg-[#0A0A0A] p-6 text-white shadow-[5px_5px_0_#52525B]
             "
           >
-            <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">
+            <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-300">
               Key Highlights
             </h2>
-            <ul class="mt-4 space-y-3 text-sm leading-relaxed text-zinc-300">
+            <ul class="mt-4 space-y-3 text-sm leading-relaxed text-zinc-200">
               {project.data.highlights.map((item, i) => (
                 <li class="flex gap-3">
                   <span
                     class="
                       mt-0.5 inline-flex h-5 w-5 shrink-0 items-center
-                      justify-center rounded-full bg-amber-500/15 font-mono
-                      text-[11px] font-semibold text-amber-400
+                      justify-center rounded-full bg-[#F3D37A] font-mono
+                      text-[11px] font-bold text-[#0A0A0A]
                     "
                   >
                     {i + 1}

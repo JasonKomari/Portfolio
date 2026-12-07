@@ -1,48 +1,64 @@
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-full bg-[#0A0A0A] px-5
-      py-2.5 text-sm font-semibold text-white shadow-sm shadow-black/15
-      transition hover:bg-amber-600 hover:shadow-amber-600/20;
+    @apply inline-flex items-center gap-2 rounded-xl border-[1.5px]
+      border-[#0A0A0A] bg-[#0A0A0A] px-5 py-2.5 text-sm font-semibold
+      text-white shadow-[3px_3px_0_#F3D37A] transition-all duration-200
+      hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#0A0A0A]
+      hover:shadow-[5px_5px_0_#F3D37A] active:translate-x-0
+      active:translate-y-0 active:shadow-[2px_2px_0_#F3D37A];
   }
 
   .btn-outline {
-    @apply inline-flex items-center gap-1.5 rounded-full border
-      border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800
-      transition hover:border-[#0A0A0A] hover:text-[#0A0A0A];
+    @apply inline-flex items-center gap-1.5 rounded-xl border-[1.5px]
+      border-[#0A0A0A] bg-white px-4 py-2.5 text-sm font-semibold
+      text-[#0A0A0A] shadow-[3px_3px_0_#0A0A0A] transition-all duration-200
+      hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-zinc-100
+      hover:shadow-[5px_5px_0_#0A0A0A];
+  }
+
+  .link-editorial {
+    @apply inline-flex items-center gap-1 text-sm font-semibold text-[#0A0A0A]
+      underline decoration-zinc-400 decoration-[1.5px] underline-offset-4
+      transition-colors duration-200 hover:decoration-[#0A0A0A];
   }
 
   .card-surface {
-    @apply rounded-2xl border border-zinc-200 bg-white;
+    @apply rounded-2xl border-[1.5px] border-[#0A0A0A] bg-white
+      shadow-[4px_4px_0_#0A0A0A];
   }
 
   .card-interactive {
-    @apply overflow-hidden rounded-2xl border border-zinc-200 bg-white
-      transition hover:-translate-y-0.5 hover:border-[#0A0A0A]
-      hover:shadow-lg hover:shadow-black/8;
+    @apply overflow-hidden rounded-2xl border-[1.5px] border-[#0A0A0A]
+      bg-white shadow-[4px_4px_0_#0A0A0A] transition-all duration-200
+      hover:-translate-x-0.5 hover:-translate-y-0.5
+      hover:shadow-[6px_6px_0_#0A0A0A];
   }
 
   .card-featured-dark {
-    @apply overflow-hidden rounded-2xl border border-[#0A0A0A] bg-[#0A0A0A]
-      text-white shadow-lg shadow-black/15 transition hover:-translate-y-0.5
-      hover:border-amber-500/70 hover:shadow-xl hover:shadow-black/20;
+    @apply overflow-hidden rounded-2xl border-[1.5px] border-[#0A0A0A]
+      bg-[#0A0A0A] text-white shadow-[4px_4px_0_#52525B] transition-all
+      duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5
+      hover:shadow-[6px_6px_0_#0A0A0A];
   }
 
-  .badge-amber {
-    @apply inline-flex items-center rounded-full border border-amber-200/90
-      bg-amber-50 px-3 py-0.5 font-mono text-xs font-medium text-amber-800;
+  .badge-mono {
+    @apply inline-flex items-center rounded-full border border-[#0A0A0A]
+      bg-white px-3 py-0.5 font-mono text-xs font-semibold text-[#0A0A0A];
+  }
+
+  .badge-solid {
+    @apply inline-flex items-center rounded-full bg-[#0A0A0A] px-3 py-0.5
+      font-mono text-xs font-semibold text-white;
   }
 
   .tag-chip {
-    @apply rounded-md bg-zinc-100 px-2 py-0.5 text-xs text-zinc-700;
-  }
-
-  .tag-amber {
-    @apply rounded-md bg-amber-50 px-2.5 py-1 font-mono text-xs text-amber-800
-      ring-1 ring-amber-200/80;
+    @apply rounded-md border border-zinc-300 bg-zinc-50 px-2 py-0.5
+      font-mono text-xs text-zinc-800;
   }
 
   .section-title {
-    @apply font-display text-lg font-bold tracking-tight text-[#0A0A0A];
+    @apply font-display text-2xl font-extrabold tracking-tight text-[#0A0A0A]
+      sm:text-3xl;
   }
 
   .screen-pill {
@@ -59,16 +75,16 @@
   .lightbox-nav-btn {
     @apply absolute top-1/2 inline-flex h-11 w-11 -translate-y-1/2
       cursor-pointer items-center justify-center rounded-full border
-      border-white/15 bg-white/10 text-white shadow-lg backdrop-blur-md
-      transition duration-200 hover:scale-105 hover:border-amber-400/70
-      hover:bg-amber-500 hover:text-[#0A0A0A] active:scale-95 sm:h-12 sm:w-12;
+      border-white/25 bg-white/10 text-white shadow-lg backdrop-blur-md
+      transition duration-200 hover:scale-105 hover:border-white
+      hover:bg-white hover:text-[#0A0A0A] active:scale-95 sm:h-12 sm:w-12;
   }
 
   .lightbox-close-btn {
     @apply absolute right-4 top-4 inline-flex cursor-pointer items-center
-      gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2
+      gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2
       text-xs font-medium text-white shadow-lg backdrop-blur-md transition
-      duration-200 hover:border-amber-400/70 hover:bg-amber-500
+      duration-200 hover:border-white hover:bg-white
       hover:text-[#0A0A0A] active:scale-95 sm:right-6 sm:top-6;
   }
 

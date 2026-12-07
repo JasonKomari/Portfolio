@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import ProjectCard from '../ui/ProjectCard.astro';
+import SectionGuide from '../ui/SectionGuide.astro';
 
 interface Props {
   personalProjects: CollectionEntry<'projects'>[];
@@ -8,43 +9,78 @@ interface Props {
 }
 
 const { personalProjects, workProjects } = Astro.props;
-const totalCount = personalProjects.length + workProjects.length;
+const allProjects = [...workProjects, ...personalProjects];
+const totalCount = allProjects.length;
 
-const shortTaglines: Record<string, string> = {
-  'zero-hunger':
-    'SDG 2 donation campaign & awareness web platform built with responsive UI and real-time donation tracking.',
-  'imexs-web':
-    'SAP Data Sync, PO Reporting & real-time ShopFloor dashboard for enterprise manufacturing operations.',
-  'imexs-apex':
-    'Oracle APEX & PL/SQL modules powering UTA Log, StockOpname Snapshots & Push to Batch SAP.',
-  'live-dashboard-aqua':
-    'Real-time employee PCS/Yield leaderboard & shift production monitor built for ShopFloor TV displays.',
-  'imex-mobile':
-    'Flutter mobile UI streamlining Trolley-to-Trolley merge, transfer, and OID batch confirmation on the floor.',
+const projectMeta: Record<
+  string,
+  {
+    tagline: string;
+    screen: string;
+    device: 'laptop' | 'phone' | 'monitor' | 'tv';
+  }
+> = {
+  'imex-mobile': {
+    tagline:
+      'Flutter mobile app built for shopfloor operators to handle Trolley-to-Trolley merges, transfers, and real-time OID batch confirmations on the move.',
+    screen: '/images/projects/imex-mobile/trolley-detail.png',
+    device: 'phone',
+  },
+  'imexs-web': {
+    tagline:
+      'Enterprise Vue.js web platform powering SAP Data Sync, PO Reporting analytics, and live ShopFloor production monitoring.',
+    screen: '/images/projects/imexs-web/po-reporting-1.jpg',
+    device: 'laptop',
+  },
+  'imexs-apex': {
+    tagline:
+      'Oracle APEX & PL/SQL modules centralizing Unusual Activity (UTA) logs, periodic StockOpname snapshots, and batch SAP synchronization.',
+    screen: '/images/projects/imexs-apex/uta-log-1.png',
+    device: 'monitor',
+  },
+  'live-dashboard-aqua': {
+    tagline:
+      'Real-time employee PCS & Yield leaderboard designed specifically for 24/7 ShopFloor TV displays across processing lines.',
+    screen: '/images/projects/live-dashboard-aqua/aqua-3.png',
+    device: 'tv',
+  },
+  'zero-hunger': {
+    tagline:
+      'Independent SDG 2 social campaign web platform with an interactive donation workflow, confirmation modal, live donation counters, and articles.',
+    screen: '/images/projects/zero-hunger/hero.jpg',
+    device: 'laptop',
+  },
 };
 ---
 
-<section id="projects" class="section-glow-left relative z-10">
-  <div class="mx-auto max-w-5xl px-6 py-20 sm:py-24">
-    <!-- Editorial Section Header + Interactive Filter Tabs -->
+<section id="projects" class="relative z-10 overflow-x-clip bg-white py-20 sm:py-24">
+  <SectionGuide
+    side="left"
+    pose="point"
+    positionClass="xl:top-20"
+    message="Look at the systems & apps I've built! Try the Work / Personal filter or click any screen."
+  />
+
+  <div class="mx-auto max-w-5xl px-6 sm:px-10">
+    <!-- Header + Interactive Sliding Filter Tabs -->
     <div
       data-reveal
-      class="flex flex-col justify-between gap-6 border-b border-zinc-200/80 pb-8 md:flex-row md:items-end"
+      class="flex flex-col justify-between gap-6 md:flex-row md:items-end"
     >
       <div>
         <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#0A0A0A] sm:text-4xl">
-          Projects &amp; Case Studies
+          Things I&rsquo;ve Built
         </h2>
         <p class="mt-2 max-w-xl text-sm leading-relaxed text-zinc-600">
-          A mix of independent web platforms and production-grade enterprise
-          systems built for manufacturing &amp; ERP/SAP operations.
+          Real systems running on factory floors, plus independent builds I made
+          along the way.
         </p>
       </div>
 
       <!-- Interactive Filter Pills with sliding active indicator -->
       <div
         id="project-filter-tabs"
-        class="relative inline-flex self-start rounded-full border border-zinc-200 bg-zinc-50 p-1 md:self-auto"
+        class="relative inline-flex self-start rounded-xl border-[1.5px] border-[#0A0A0A] bg-white p-1 shadow-[3px_3px_0_#0A0A0A] md:self-auto"
         role="tablist"
         aria-label="Filter projects by category"
       >
@@ -52,8 +88,8 @@ const shortTaglines: Record<string, string> = {
           id="filter-pill-indicator"
           aria-hidden="true"
           class="
-            pointer-events-none absolute bottom-1 top-1 left-0 rounded-full
-            bg-[#0A0A0A] shadow-xs transition-[transform,width] duration-300
+            pointer-events-none absolute bottom-1 top-1 left-0 rounded-lg
+            bg-[#0A0A0A] transition-[transform,width] duration-300
             ease-[cubic-bezier(0.22,1,0.36,1)]
           "
         ></span>
@@ -63,12 +99,12 @@ const shortTaglines: Record<string, string> = {
           aria-pressed="true"
           class="
             filter-btn relative z-10 inline-flex cursor-pointer items-center
-            gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold
+            gap-1.5 rounded-lg px-3.5 py-1.5 font-mono text-xs font-semibold
             text-white transition-colors duration-200
           "
         >
           <span>All</span>
-          <span class="text-amber-400 transition-colors duration-200">{totalCount}</span>
+          <span class="text-[#F3D37A] transition-colors duration-200">{totalCount}</span>
         </button>
         <button
           type="button"
@@ -76,7 +112,7 @@ const shortTaglines: Record<string, string> = {
           aria-pressed="false"
           class="
             filter-btn relative z-10 inline-flex cursor-pointer items-center
-            gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs font-medium
+            gap-1.5 rounded-lg px-3.5 py-1.5 font-mono text-xs font-medium
             text-zinc-600 transition-colors duration-200 hover:text-[#0A0A0A]
           "
         >
@@ -89,7 +125,7 @@ const shortTaglines: Record<string, string> = {
           aria-pressed="false"
           class="
             filter-btn relative z-10 inline-flex cursor-pointer items-center
-            gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs font-medium
+            gap-1.5 rounded-lg px-3.5 py-1.5 font-mono text-xs font-medium
             text-zinc-600 transition-colors duration-200 hover:text-[#0A0A0A]
           "
         >
@@ -99,25 +135,25 @@ const shortTaglines: Record<string, string> = {
       </div>
     </div>
 
-    <!-- Unified Curated Grid -->
-    <div id="projects-grid" class="mt-10 grid gap-6 md:grid-cols-2">
-      {personalProjects.map((project, idx) => (
-        <ProjectCard
-          project={project}
-          tagline={shortTaglines[project.id] ?? project.data.summary}
-          index={idx + 1}
-          featured
-        />
-      ))}
-
-      {workProjects.map((project, idx) => (
-        <ProjectCard
-          project={project}
-          tagline={shortTaglines[project.id] ?? project.data.summary}
-          index={personalProjects.length + idx + 1}
-          delay={(idx % 2) * 100}
-        />
-      ))}
+    <!-- Alternating Doodle Device Showcase Rows -->
+    <div id="projects-grid" class="mt-10 divide-y divide-zinc-200/70">
+      {allProjects.map((project, idx) => {
+        const meta = projectMeta[project.id] ?? {
+          tagline: project.data.summary,
+          screen: project.data.thumbnail,
+          device: 'laptop' as const,
+        };
+        return (
+          <ProjectCard
+            project={project}
+            tagline={meta.tagline}
+            screenSrc={meta.screen}
+            device={meta.device}
+            index={idx + 1}
+            reverse={idx % 2 === 1}
+          />
+        );
+      })}
     </div>
   </div>
 </section>

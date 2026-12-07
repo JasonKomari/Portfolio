@@ -1,179 +1,542 @@
 ---
 import { profile } from '../../data/profile';
-
-const techMarquee = [
-  'Oracle APEX',
-  'PL/SQL',
-  'SAP Integration',
-  'Vue.js',
-  'Node.js',
-  'Flutter & Dart',
-  'Python',
-  'PostgreSQL',
-  'REST API',
-  'MES Systems',
-];
+import JasonAvatar from '../ui/JasonAvatar.astro';
 ---
 
 <section
   id="hero-section"
-  class="hero-canvas relative flex min-h-[100svh] flex-col justify-between overflow-hidden border-b border-zinc-200/80 pt-24"
+  class="hero-canvas relative flex min-h-[100svh] flex-col items-center justify-between overflow-hidden border-b-[1.5px] border-[#0A0A0A] px-6 pt-24 sm:pt-28"
 >
-  <!-- Breathing warm amber ambient glow -->
+  <!-- Top-Left: Hand-drawn Sketch Desktop PC Monitor (Enterprise Dashboard) -->
   <div
-    class="hero-glow hero-glow-breathe pointer-events-none absolute inset-0"
+    data-parallax="10"
+    class="pointer-events-none absolute left-6 top-24 z-10 hidden will-change-transform md:block lg:left-12 lg:top-28 xl:left-20 2xl:left-28"
     aria-hidden="true"
-  ></div>
-
-  <!-- Interactive cursor-following amber spotlight, illuminated dots & fading trail -->
-  <div
-    id="hero-spotlight"
-    class="hero-spotlight pointer-events-none absolute inset-0"
-    aria-hidden="true"
-  ></div>
-  <div
-    id="hero-amber-dots"
-    class="hero-amber-dots pointer-events-none absolute inset-0"
-    aria-hidden="true"
-  ></div>
-  <canvas
-    id="hero-trail-canvas"
-    class="pointer-events-none absolute inset-0 h-full w-full"
-    aria-hidden="true"
-  ></canvas>
-
-  <!-- Subtle bottom fade so dot grid blends cleanly into the edge -->
-  <div
-    class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white to-transparent"
-    aria-hidden="true"
-  ></div>
-
-  <!-- Main full-screen editorial greeting -->
-  <div
-    class="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-6 py-10 sm:py-14"
   >
-    <div class="max-w-3xl">
-      <div class="hero-enter">
-        <span class="badge-amber gap-2 py-1.5 pl-2.5 pr-3.5 transition hover:border-amber-400 hover:bg-amber-100/70">
-          <span class="relative flex h-2 w-2">
-            <span
-              class="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-500 opacity-75"
-            ></span>
-            <span class="relative inline-flex h-2 w-2 rounded-full bg-amber-500"></span>
-          </span>
-          <span>{profile.role} &middot; {profile.location}</span>
-        </span>
-      </div>
-
-      <h1
+    <div class="animate-float-reverse pointer-events-auto">
+      <div
         class="
-          hero-enter hero-delay-1 group/greeting font-display mt-7 inline-block
-          cursor-default text-4xl font-extrabold leading-[1.06] tracking-tight
-          text-[#0A0A0A] sm:text-6xl lg:text-[5rem]
+          rotate-2 transition-transform duration-300 hover:scale-105
+          hover:rotate-0
         "
       >
-        <span class="block font-bold text-zinc-500 transition-colors duration-300 group-hover/greeting:text-zinc-700">
-          Hi, I&rsquo;m
-        </span>
-        <span class="relative mt-1 inline-block">
-          <span
-            class="
-              pointer-events-none absolute -inset-x-4 -inset-y-2 -z-10
-              rounded-3xl bg-amber-400/0 blur-2xl transition duration-500
-              group-hover/greeting:bg-amber-400/20
-            "
+        <svg
+          class="w-32 text-[#0A0A0A] drop-shadow-[4px_4px_0_#0A0A0A] lg:w-40 xl:w-44"
+          viewBox="0 0 184 156"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- Monitor bezel -->
+          <rect
+            x="14"
+            y="12"
+            width="156"
+            height="104"
+            rx="10"
+            fill="#FFFFFF"
+            stroke="#0A0A0A"
+            stroke-width="2.5"
+          />
+          <!-- Inner sidebar & topbar -->
+          <line x1="14" y1="30" x2="170" y2="30" stroke="#0A0A0A" stroke-width="2" />
+          <line x1="50" y1="30" x2="50" y2="116" stroke="#0A0A0A" stroke-width="2" />
+          <circle cx="26" cy="21" r="2.5" fill="#0A0A0A" />
+          <circle cx="35" cy="21" r="2.5" stroke="#0A0A0A" stroke-width="1.6" />
+          <circle cx="44" cy="21" r="2.5" stroke="#0A0A0A" stroke-width="1.6" />
+
+          <!-- Sidebar menu lines -->
+          <line x1="23" y1="44" x2="41" y2="44" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" />
+          <line x1="23" y1="56" x2="38" y2="56" stroke="#71717A" stroke-width="2" stroke-linecap="round" />
+          <line x1="23" y1="68" x2="40" y2="68" stroke="#71717A" stroke-width="2" stroke-linecap="round" />
+          <line x1="23" y1="80" x2="35" y2="80" stroke="#71717A" stroke-width="2" stroke-linecap="round" />
+
+          <!-- Dashboard bar chart inside monitor -->
+          <rect x="64" y="76" width="14" height="28" rx="3" fill="#0A0A0A" />
+          <rect x="85" y="58" width="14" height="46" rx="3" fill="#F4F4F5" stroke="#0A0A0A" stroke-width="2" />
+          <rect x="106" y="46" width="14" height="58" rx="3" fill="#0A0A0A" />
+          <rect x="127" y="64" width="14" height="40" rx="3" fill="#F4F4F5" stroke="#0A0A0A" stroke-width="2" />
+          <circle class="animate-cursor-blink" cx="154" cy="44" r="3.5" fill="#E6BD5A" />
+
+          <!-- Monitor stand -->
+          <path
+            d="M80 116 L76 138 H108 L104 116"
+            fill="#FFFFFF"
+            stroke="#0A0A0A"
+            stroke-width="2.5"
+            stroke-linejoin="round"
+          />
+          <line x1="58" y1="138" x2="126" y2="138" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top-Right: Hand-drawn Sketch Database & Server Stack (Oracle / SAP / Backend) -->
+  <div
+    data-parallax="-10"
+    class="pointer-events-none absolute right-6 top-24 z-10 hidden will-change-transform md:block lg:right-14 lg:top-28 xl:right-24 2xl:right-32"
+    aria-hidden="true"
+  >
+    <div class="animate-float-slow pointer-events-auto">
+      <div
+        class="
+          -rotate-3 transition-transform duration-300 hover:scale-105
+          hover:rotate-0
+        "
+      >
+        <svg
+          class="w-28 text-[#0A0A0A] drop-shadow-[4px_4px_0_#0A0A0A] lg:w-36 xl:w-40"
+          viewBox="0 0 160 156"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- Database cylinder -->
+          <path
+            d="M32 34 V108 C32 119 53.5 128 80 128 C106.5 128 128 119 128 108 V34"
+            fill="#FFFFFF"
+            stroke="#0A0A0A"
+            stroke-width="2.5"
+          />
+          <ellipse
+            cx="80"
+            cy="34"
+            rx="48"
+            ry="16"
+            fill="#0A0A0A"
+            stroke="#0A0A0A"
+            stroke-width="2.5"
+          />
+          <!-- Cylinder dividers -->
+          <path
+            d="M32 60 C32 71 53.5 80 80 80 C106.5 80 128 71 128 60"
+            stroke="#0A0A0A"
+            stroke-width="2.2"
+          />
+          <path
+            d="M32 85 C32 96 53.5 105 80 105 C106.5 105 128 96 128 85"
+            stroke="#0A0A0A"
+            stroke-width="2.2"
+          />
+
+          <!-- Activity LED dots on server layers -->
+          <circle cx="48" cy="64" r="3" fill="#0A0A0A" />
+          <circle class="animate-cursor-blink" cx="59" cy="68" r="3" fill="#E6BD5A" />
+          <line x1="74" y1="69" x2="110" y2="66" stroke="#71717A" stroke-width="2" stroke-linecap="round" />
+
+          <circle cx="48" cy="90" r="3" fill="#0A0A0A" />
+          <line x1="62" y1="94" x2="106" y2="92" stroke="#71717A" stroke-width="2" stroke-linecap="round" />
+
+          <!-- Small SQL badge tucked at bottom-right -->
+          <rect
+            x="92"
+            y="108"
+            width="50"
+            height="24"
+            rx="7"
+            fill="#0A0A0A"
+            stroke="#0A0A0A"
+            stroke-width="2"
+          />
+          <text
+            x="117"
+            y="124"
+            text-anchor="middle"
+            fill="#F3D37A"
+            font-family="monospace"
+            font-size="11"
+            font-weight="700"
+          >
+            SQL
+          </text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-Left: Hand-drawn Sketch Laptop (Web / Full-Stack) -->
+  <div
+    data-parallax="-12"
+    class="pointer-events-none absolute bottom-20 left-6 z-10 hidden will-change-transform md:block lg:bottom-24 lg:left-12 xl:left-20 2xl:left-28"
+    aria-hidden="true"
+  >
+    <div class="animate-float-slow pointer-events-auto">
+      <div
+        class="
+          -rotate-3 transition-transform duration-300 hover:scale-105
+          hover:rotate-0
+        "
+      >
+        <svg
+          class="w-36 text-[#0A0A0A] drop-shadow-[4px_4px_0_#0A0A0A] lg:w-48 xl:w-56"
+          viewBox="0 0 220 156"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- Sparkle doodle top-left -->
+          <path
+            class="animate-sparkle origin-[22px_20px]"
+            d="M22 8c0 6 1.5 9 9 11-7.5 2-9 5-9 11 0-6-1.5-9-9-11 7.5-2 9-5 9-11Z"
+            fill="#F3D37A"
+            stroke="#0A0A0A"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+
+          <!-- Laptop lid / screen frame -->
+          <rect
+            x="30"
+            y="22"
+            width="160"
+            height="102"
+            rx="10"
+            fill="#FFFFFF"
+            stroke="#0A0A0A"
+            stroke-width="2.5"
+          />
+          <!-- Screen inner bar -->
+          <line x1="30" y1="40" x2="190" y2="40" stroke="#0A0A0A" stroke-width="2" />
+          <circle cx="43" cy="31" r="2.8" fill="#0A0A0A" />
+          <circle cx="53" cy="31" r="2.8" stroke="#0A0A0A" stroke-width="1.8" />
+          <circle cx="63" cy="31" r="2.8" stroke="#0A0A0A" stroke-width="1.8" />
+
+          <!-- Sketched code & dashboard lines inside screen -->
+          <path
+            d="M46 57 L53 63 L46 69"
+            stroke="#0A0A0A"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M71 57 L64 63 L71 69"
+            stroke="#0A0A0A"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <line x1="59" y1="56" x2="56" y2="70" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" />
+
+          <line x1="84" y1="58" x2="146" y2="58" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" />
+          <line x1="84" y1="68" x2="128" y2="68" stroke="#71717A" stroke-width="2" stroke-linecap="round" />
+
+          <!-- Mini dashboard card + blinking cursor -->
+          <rect
+            x="45"
+            y="81"
+            width="58"
+            height="30"
+            rx="5"
+            fill="#F4F4F5"
+            stroke="#0A0A0A"
+            stroke-width="1.8"
+          />
+          <path
+            d="M53 102 L64 93 L75 98 L94 87"
+            stroke="#0A0A0A"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <rect
+            x="113"
+            y="81"
+            width="62"
+            height="30"
+            rx="5"
+            fill="#0A0A0A"
+          />
+          <line x1="122" y1="92" x2="152" y2="92" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+          <line x1="122" y1="101" x2="140" y2="101" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round" />
+          <rect
+            class="animate-cursor-blink"
+            x="146"
+            y="96"
+            width="5"
+            height="9"
+            rx="1"
+            fill="#F3D37A"
+          />
+
+          <!-- Laptop base -->
+          <path
+            d="M14 124 H206 L197 139 C195.5 141.5 193 143 190 143 H30 C27 143 24.5 141.5 23 139 L14 124 Z"
+            fill="#FFFFFF"
+            stroke="#0A0A0A"
+            stroke-width="2.5"
+            stroke-linejoin="round"
+          />
+          <line x1="92" y1="132" x2="128" y2="132" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Hand-drawn Sketch Smartphone (Mobile / Flutter) -->
+  <div
+    data-parallax="12"
+    class="pointer-events-none absolute bottom-20 right-6 z-10 hidden will-change-transform md:block lg:bottom-24 lg:right-14 xl:right-24 2xl:right-32"
+    aria-hidden="true"
+  >
+    <div class="animate-float-reverse pointer-events-auto">
+      <div
+        class="
+          rotate-3 transition-transform duration-300 hover:scale-105
+          hover:rotate-0
+        "
+      >
+        <svg
+          class="w-24 text-[#0A0A0A] drop-shadow-[4px_4px_0_#0A0A0A] lg:w-32 xl:w-36"
+          viewBox="0 0 132 196"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- Tiny sparkle top-right -->
+          <path
+            class="animate-sparkle origin-[114px_20px]"
+            d="M114 9c0 5 1.2 7.5 7.5 9.5-6.3 2-7.5 4.5-7.5 9.5 0-5-1.2-7.5-7.5-9.5 6.3-2 7.5-4.5 7.5-9.5Z"
+            fill="#F3D37A"
+            stroke="#0A0A0A"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+
+          <!-- Phone body -->
+          <rect
+            x="16"
+            y="18"
+            width="88"
+            height="164"
+            rx="18"
+            fill="#FFFFFF"
+            stroke="#0A0A0A"
+            stroke-width="2.5"
+          />
+          <!-- Notch -->
+          <rect x="45" y="26" width="30" height="6" rx="3" fill="#0A0A0A" />
+
+          <!-- Top app header inside phone -->
+          <rect
+            x="25"
+            y="42"
+            width="70"
+            height="28"
+            rx="7"
+            fill="#0A0A0A"
+          />
+          <line x1="34" y1="53" x2="64" y2="53" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+          <line x1="34" y1="61" x2="52" y2="61" stroke="#A1A1AA" stroke-width="1.8" stroke-linecap="round" />
+
+          <!-- Mobile UI cards -->
+          <rect
+            x="25"
+            y="78"
+            width="70"
+            height="34"
+            rx="7"
+            fill="#F4F4F5"
+            stroke="#0A0A0A"
+            stroke-width="1.8"
+          />
+          <circle cx="38" cy="95" r="5" fill="#0A0A0A" />
+          <line x1="49" y1="91" x2="84" y2="91" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" />
+          <line x1="49" y1="99" x2="73" y2="99" stroke="#71717A" stroke-width="1.8" stroke-linecap="round" />
+
+          <rect
+            x="25"
+            y="120"
+            width="70"
+            height="26"
+            rx="7"
+            fill="#FFFFFF"
+            stroke="#0A0A0A"
+            stroke-width="1.8"
+          />
+          <path
+            d="M35 133 L40 138 L49 128"
+            stroke="#0A0A0A"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <line x1="56" y1="133" x2="84" y2="133" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" />
+
+          <!-- Bottom home indicator -->
+          <line x1="46" y1="168" x2="74" y2="168" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle mid-space hand-drawn doodles (Desktop lg+) -->
+  <!-- Mid-left: Sketched { } braces & dashed loop -->
+  <div
+    data-parallax="-7"
+    class="pointer-events-none absolute left-[18%] top-[47%] z-10 hidden will-change-transform lg:block xl:left-[22%]"
+    aria-hidden="true"
+  >
+    <div class="animate-float-slow opacity-75">
+      <svg
+        class="h-14 w-16 text-[#0A0A0A]"
+        viewBox="0 0 68 58"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M22 10 C15 10, 15 18, 15 23 C15 27, 11 29, 9 29 C11 29, 15 31, 15 35 C15 40, 15 48, 22 48" />
+        <path d="M46 10 C53 10, 53 18, 53 23 C53 27, 57 29, 59 29 C57 29, 53 31, 53 35 C53 40, 53 48, 46 48" />
+        <circle cx="29" cy="29" r="1.8" fill="#0A0A0A" />
+        <circle cx="39" cy="29" r="1.8" fill="#0A0A0A" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Mid-right: Hand-drawn steaming coffee mug doodle -->
+  <div
+    data-parallax="7"
+    class="pointer-events-none absolute right-[18%] top-[45%] z-10 hidden will-change-transform lg:block xl:right-[22%]"
+    aria-hidden="true"
+  >
+    <div class="animate-float-reverse opacity-80">
+      <svg
+        class="h-16 w-16 text-[#0A0A0A]"
+        viewBox="0 0 68 68"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <!-- Steam squiggles -->
+        <path d="M24 18 C22 14, 26 11, 24 7" />
+        <path d="M33 17 C31 13, 35 10, 33 6" />
+        <path d="M42 18 C40 14, 44 11, 42 7" />
+        <!-- Mug body -->
+        <path d="M16 25 H48 V48 C48 53, 44 57, 38 57 H26 C20 57, 16 53, 16 48 V25 Z" fill="#FFFFFF" />
+        <!-- Mug handle -->
+        <path d="M48 30 H54 C58 30, 59 33, 59 37 C59 41, 57 44, 53 44 H48" />
+        <!-- Small heart/line accent -->
+        <line x1="25" y1="39" x2="39" y2="39" stroke-width="1.8" opacity="0.55" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Upper-left mid: Tiny hand-drawn squiggle + dot -->
+  <div
+    data-parallax="5"
+    class="pointer-events-none absolute left-[27%] top-[24%] z-10 hidden will-change-transform xl:block"
+    aria-hidden="true"
+  >
+    <svg
+      class="animate-sparkle h-8 w-12 text-[#0A0A0A] opacity-65"
+      viewBox="0 0 48 32"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+    >
+      <path d="M4 20 C10 10, 18 24, 26 14 C32 7, 38 18, 44 12" />
+    </svg>
+  </div>
+
+  <!-- Lower-right mid: Tiny curved sketch arrow pointing gently toward Jason -->
+  <div
+    data-parallax="-6"
+    class="pointer-events-none absolute bottom-[27%] right-[26%] z-10 hidden will-change-transform xl:block"
+    aria-hidden="true"
+  >
+    <div class="animate-nudge-left flex flex-col items-end opacity-75">
+      <span class="font-mono text-[10px] font-semibold text-zinc-500">
+        move mouse!
+      </span>
+      <svg
+        class="mr-3 mt-1 h-9 w-14 text-[#0A0A0A]"
+        viewBox="0 0 64 40"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M56 4 C48 22, 32 30, 8 28" />
+        <path d="M16 22 L7 28 L15 35" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Upper-middle borderless doodle greeting -->
+  <div
+    class="relative z-10 flex w-full max-w-lg flex-1 flex-col items-center justify-center pb-4 pt-6 text-center"
+  >
+    <div class="hero-enter relative">
+      <h1
+        class="
+          font-display text-5xl font-extrabold tracking-tight text-[#0A0A0A]
+          sm:text-6xl
+        "
+      >
+        <span>Hi, I&rsquo;m </span>
+        <span class="relative inline-block">
+          Jason!
+          <!-- Tiny doodle sparkle beside Jason! -->
+          <svg
+            class="animate-sparkle pointer-events-none absolute -right-7 -top-3 h-6 w-6 text-[#0A0A0A]"
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
             aria-hidden="true"
-          ></span>
-          <span>Alexander </span>
-          <span class="relative inline-block text-amber-600 transition-colors duration-300 group-hover/greeting:text-amber-500">
-            Jason.
-            <span
-              class="
-                absolute -bottom-1 left-0 h-[5px] w-full origin-left scale-x-0
-                rounded-full bg-gradient-to-r from-amber-500 to-amber-400
-                transition-transform duration-500 ease-out
-                group-hover/greeting:scale-x-100
-              "
-              aria-hidden="true"
-            ></span>
-          </span>
+          >
+            <path
+              d="M16 4c0 7 2 10 10 12-8 2-10 5-10 12 0-7-2-10-10-12 8-2 10-5 10-12Z"
+              fill="#F3D37A"
+            />
+          </svg>
+          <!-- Hand-drawn wavy doodle underline -->
+          <svg
+            class="pointer-events-none absolute -bottom-2 left-0 w-full text-[#E6BD5A]"
+            viewBox="0 0 140 12"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M3 8 C26 2, 48 11, 72 6 C96 1, 118 10, 137 5" />
+          </svg>
         </span>
       </h1>
 
-      <p
-        class="
-          hero-enter hero-delay-2 mt-6 max-w-2xl text-base leading-relaxed
-          text-zinc-600 sm:text-xl sm:leading-relaxed
-        "
-      >
-        Building enterprise operational systems, SAP &amp; Oracle APEX
-        platforms, and modern web &amp; mobile applications at{' '}
-        <span class="font-semibold text-[#0A0A0A]">
-          PT Japfa Comfeed Indonesia Tbk
-        </span>.
+      <div class="mt-6 flex justify-center">
+        <span
+          class="
+            inline-flex -rotate-1 items-center gap-2 rounded-full
+            border-[1.5px] border-[#0A0A0A] bg-white px-4 py-1.5 font-mono
+            text-xs font-bold tracking-wide text-[#0A0A0A]
+            shadow-[3px_3px_0_#0A0A0A] sm:text-sm
+          "
+        >
+          <span>&lt;/&gt;</span>
+          <span>{profile.role}</span>
+        </span>
+      </div>
+
+      <p class="mt-4 font-mono text-xs text-zinc-500">
+        Scroll down &mdash; I&rsquo;ll show you around &darr;
       </p>
-
-      <div class="hero-enter hero-delay-3 mt-9 flex flex-wrap items-center gap-3">
-        <a href="#projects" class="btn-primary group px-6 py-3 text-sm">
-          <span>Explore My Work</span>
-          <span class="inline-block transition-transform duration-200 group-hover:translate-y-0.5">
-            &darr;
-          </span>
-        </a>
-        <a
-          href={profile.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-outline px-5 py-3"
-        >
-          LinkedIn &nearr;
-        </a>
-        <a
-          href={profile.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-outline px-5 py-3"
-        >
-          GitHub &nearr;
-        </a>
-      </div>
-    </div>
-
-    <!-- Subtle alive tech marquee strip -->
-    <div
-      class="
-        hero-enter hero-delay-4 marquee-mask mt-14 overflow-hidden border-y
-        border-zinc-200/70 bg-white/60 py-3 backdrop-blur-[2px] sm:mt-16
-      "
-      aria-label="Core technologies"
-    >
-      <div class="marquee-track items-center gap-8 font-mono text-xs text-zinc-500">
-        {[...techMarquee, ...techMarquee].map((item) => (
-          <span class="inline-flex items-center gap-8 whitespace-nowrap">
-            <span class="font-medium text-zinc-700">{item}</span>
-            <span class="h-1 w-1 rounded-full bg-amber-500/80" aria-hidden="true"></span>
-          </span>
-        ))}
-      </div>
     </div>
   </div>
 
-  <!-- Bottom scroll-to-explore cue -->
-  <div class="hero-enter hero-delay-5 relative z-10 flex justify-center pb-6 pt-2">
-    <a
-      href="#projects"
-      class="group flex flex-col items-center gap-2 text-zinc-400 transition hover:text-[#0A0A0A]"
-    >
-      <span class="font-mono text-[10px] font-medium uppercase tracking-[0.22em]">
-        Scroll to explore
-      </span>
-      <span class="relative h-8 w-px overflow-hidden bg-zinc-200">
-        <span
-          class="scroll-line-runner absolute inset-x-0 top-0 h-5 w-px bg-amber-500"
-        ></span>
-      </span>
-    </a>
+  <!-- Bottom-anchored waving Jason illustration whose eyes follow the cursor -->
+  <div
+    class="hero-enter hero-delay-2 relative z-10 -mb-2 flex justify-center sm:-mb-3"
+  >
+    <JasonAvatar
+      variant="hero"
+      class="w-48 sm:w-56 md:w-64 lg:w-72"
+    />
   </div>
 </section>
-
-<script src="../../scripts/hero-interactive.ts"></script>

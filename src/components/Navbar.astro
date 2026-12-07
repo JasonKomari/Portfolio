@@ -6,7 +6,6 @@ const navLinks = [
   { label: 'Projects', href: withBase('/#projects') },
   { label: 'Experience', href: withBase('/#experience') },
   { label: 'Skills', href: withBase('/#skills') },
-  { label: 'Contact', href: withBase('/#contact') },
 ];
 ---
 
@@ -20,50 +19,40 @@ const navLinks = [
   >
     <a
       href={withBase('/')}
-      class="font-display flex items-center gap-2 text-sm font-bold tracking-tight text-[#0A0A0A] transition hover:text-amber-600"
+      class="font-display text-base font-extrabold tracking-tight text-[#0A0A0A] transition-opacity hover:opacity-70"
     >
-      <span
-        class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#0A0A0A] font-mono text-[11px] font-semibold text-amber-400 shadow-xs"
-      >
-        AJ
-      </span>
-      <span id="brand-name" class="transition-opacity duration-200">
-        {profile.shortName}
-      </span>
+      {profile.shortName}
     </a>
 
     <!-- Desktop nav: borderless at top, blends into soft translucent pill on scroll-up -->
     <nav
       id="nav-pill"
-      class="hidden items-center gap-6 rounded-full px-4 py-2 transition-all duration-300 md:flex"
+      class="hidden items-center gap-7 rounded-full px-4 py-2 transition-all duration-300 md:flex"
     >
       {navLinks.map((link) => (
         <a
           href={link.href}
-          class="text-sm font-medium text-zinc-600 transition hover:text-[#0A0A0A]"
+          class="text-sm font-medium text-zinc-600 transition-colors hover:text-[#0A0A0A]"
         >
           {link.label}
         </a>
       ))}
-    </nav>
-
-    <div class="hidden items-center md:flex">
       <a
         href={profile.emailHref}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn-primary px-4 py-1.5 text-xs shadow-none"
+        class="text-sm font-semibold text-[#0A0A0A] underline decoration-[#E6BD5A] decoration-2 underline-offset-4 transition-opacity hover:opacity-75"
       >
-        Say Hello
+        Say Hi
       </a>
-    </div>
+    </nav>
 
     <div class="flex items-center gap-2 md:hidden">
       <button
         id="mobile-menu-btn"
         type="button"
         aria-label="Open menu"
-        class="rounded-full border border-zinc-200/80 bg-white/80 p-2 text-zinc-700 backdrop-blur-md transition hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
+        class="rounded-xl border-[1.5px] border-[#0A0A0A] bg-white/90 p-2 text-[#0A0A0A] backdrop-blur-md transition hover:bg-zinc-100"
       >
         <svg
           class="h-4 w-4"
@@ -84,13 +73,13 @@ const navLinks = [
 
   <div
     id="mobile-menu"
-    class="mx-4 hidden rounded-2xl border border-zinc-200/90 bg-white/95 px-6 py-4 shadow-lg backdrop-blur-md md:hidden"
+    class="mx-4 hidden rounded-xl border-[1.5px] border-[#0A0A0A] bg-white px-6 py-4 shadow-[4px_4px_0_#0A0A0A] md:hidden"
   >
     <nav class="flex flex-col gap-3">
       {navLinks.map((link) => (
         <a
           href={link.href}
-          class="mobile-nav-link text-sm font-medium text-zinc-700 transition hover:text-amber-600"
+          class="mobile-nav-link text-sm font-semibold text-[#0A0A0A] transition hover:opacity-70"
         >
           {link.label}
         </a>
@@ -101,7 +90,7 @@ const navLinks = [
         rel="noopener noreferrer"
         class="mobile-nav-link btn-primary mt-1 justify-center py-2 text-xs"
       >
-        Say Hello
+        Say Hi &nearr;
       </a>
     </nav>
   </div>

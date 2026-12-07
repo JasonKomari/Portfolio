@@ -136,7 +136,7 @@ export function initProjectFilter() {
 
         const countEl = b.querySelector('span:last-child');
         if (countEl) {
-          countEl.classList.toggle('text-amber-400', isActive);
+          countEl.classList.toggle('text-[#F3D37A]', isActive);
           countEl.classList.toggle('text-zinc-400', !isActive);
         }
       });
